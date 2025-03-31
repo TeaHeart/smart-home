@@ -1,21 +1,27 @@
 <template>
   <el-select-v2
-    :model-value="role"
-    @update:model-value="update"
     placeholder="role"
-    :options="dataList"
-    clearable
+    :options="options"
+    :clearable="clearable"
+    :disabled="disabled"
+    v-model="role"
   />
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
-import { ElSelectV2, ElMessage } from 'element-plus'
+import { ref, computed, onMounted } from 'vue'
+import { ElMessage, ElSelectV2 } from 'element-plus'
 import { publicApi } from '../api/index.js'
 
-const dataList = ref([])
-
-defineProps({
+const props = defineProps({
+  clearable: {
+    type: Boolean,
+    default: () => true,
+  },
+  disabled: {
+    type: Boolean,
+    default: () => false,
+  },
   role: {
     type: String,
   },
@@ -23,17 +29,17 @@ defineProps({
 
 const emit = defineEmits(['update:role'])
 
-function update(value) {
-  emit('update:role', value)
-}
+const role = computed({
+  get: () => props.role,
+  set: (value) => emit('update:role', value),
+})
+
+const options = ref([])
 
 async function list() {
-  const json = await publicApi.getRoleList()
+  const json = await publicApi.getUserRoleList()
   ElMessage.success(json.message)
-  dataList.value = json.data.map((value) => ({
-    label: value,
-    value,
-  }))
+  options.value = json.data.map((value) => ({ value, label: value }))
 }
 
 onMounted(() => {
