@@ -34,6 +34,9 @@ const schema = new mongoose.Schema(
     description: {
       type: String,
     },
+    lastExecutionTime: {
+      type: Date,
+    },
   },
   {
     virtuals: true,

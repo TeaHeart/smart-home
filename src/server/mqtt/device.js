@@ -10,7 +10,10 @@ aedes.subscribe('device/online/+', async (packet, callback) => {
     const model = JSON.parse(packet.payload.toString())
     const device = await Device.findOneAndUpdate(
       { deviceId },
-      { online: true, model },
+      {
+        $set: { online: true, model },
+        $setOnInsert: { description: model.name },
+      },
       { upsert: true, new: true },
     )
     if (!device) {
