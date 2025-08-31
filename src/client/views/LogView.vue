@@ -40,7 +40,7 @@
     </el-table-column>
     <el-table-column label="time">
       <template #default="scope">
-        {{ scope.row.time }}
+        {{ new Date(scope.row.time).toLocaleString() }}
       </template>
     </el-table-column>
     <el-table-column label="operation">
