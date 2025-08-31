@@ -16,12 +16,12 @@ export default function setupMockDevice() {
     ]
 
     for (const device of deviceList) {
-      device.model.name += '（1s）'
+      device.model.name += '（3s）'
       device.connect()
 
       setInterval(() => {
         device.next()
-      }, 1000)
+      }, 3 * 1000)
     }
 
     for (let i = 0; i < 100; i++) {
@@ -44,12 +44,12 @@ export default function setupMockDevice() {
           break
       }
 
-      device.model.name += '（10s）'
+      device.model.name += '（30s）'
       device.connect()
 
       setInterval(() => {
         device.next()
-      }, 10 * 1000)
+      }, 30 * 1000)
 
       deviceList.push(device)
     }
