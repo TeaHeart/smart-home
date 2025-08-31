@@ -92,7 +92,7 @@
         {{ scope.row.description }}
       </template>
     </el-table-column>
-    <el-table-column label="最后执行时间">
+    <el-table-column label="lastExecutionTime">
       <template #default="scope">
         {{ new Date(scope.row.lastExecutionTime).toLocaleString() }}
       </template>
