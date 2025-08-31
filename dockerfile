@@ -5,9 +5,9 @@ WORKDIR /app
 COPY . .
 
 RUN npm config set registry https://registry.npmmirror.com
-RUN npm install -g pnpm && \
-    pnpm install && \
-    pnpm build
+RUN npm install -g pnpm
+RUN pnpm install
+RUN pnpm build
 
 EXPOSE 3000
 
