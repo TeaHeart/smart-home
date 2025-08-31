@@ -91,9 +91,17 @@ aedes.subscribe('device/upload/+', async (packet, callback) => {
     if (!message) {
       throw new Error('create message failed')
     }
+    const currentTime = Date.now()
+    const lastTimeAgo = new Date(currentTime - 10 * 1000) // 10s前的时间
+
     const ruleList = await Rule.find({
       enabled: true,
       source: device.id,
+      $or: [
+        { lastExecutionTime: { $exists: false } }, // 从未执行过
+        { lastExecutionTime: null }, // 从未执行过
+        { lastExecutionTime: { $lt: lastTimeAgo } }, // 上次执行超过10s
+      ],
     }).populate('target')
     for (const rule of ruleList) {
       const expr = parser.parse(rule.condition)
@@ -110,6 +118,9 @@ aedes.subscribe('device/upload/+', async (packet, callback) => {
           topic: `device/service/${rule.target.deviceId}`,
           payload: JSON.stringify(service),
         })
+
+        // 更新最后执行时间
+        await Rule.updateOne({ _id: rule._id }, { lastExecutionTime: new Date(currentTime) })
       }
     }
   } catch (e) {

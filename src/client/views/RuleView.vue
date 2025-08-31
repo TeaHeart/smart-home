@@ -92,6 +92,11 @@
         {{ scope.row.description }}
       </template>
     </el-table-column>
+    <el-table-column label="最后执行时间">
+      <template #default="scope">
+        {{ new Date(scope.row.lastExecutionTime).toLocaleString() }}
+      </template>
+    </el-table-column>
     <el-table-column label="operation">
       <template #default="scope">
         <el-button type="warning" @click="$router.push(`/rule-designer/${scope.row.id}`)"
