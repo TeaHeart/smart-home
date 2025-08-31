@@ -226,7 +226,7 @@ export default class AirConditioner extends MockDevice {
       this.properties.timing = Math.max(0, this.properties.timing - Math.round(pass))
     }
 
-    this.properties.dirt = Math.min(this.properties.dirt + 1, 100)
+    this.properties.dirt = Math.min(this.properties.dirt + 0.01, 100)
   }
 
   checkEvent() {

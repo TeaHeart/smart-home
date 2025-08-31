@@ -4,7 +4,7 @@ import process from 'process'
 export default class MockDevice {
   constructor(deviceId, model) {
     this.deviceId = deviceId
-    this.model = model
+    this.model = JSON.parse(JSON.stringify(model))
     this.isAutoMode = true
   }
 
@@ -48,6 +48,7 @@ export default class MockDevice {
   handlerMessage(message) {
     console.log(this.model.name, this.deviceId, 'service', message)
     this[`service_${message.service}`](message.data)
+    this.upload() // 处理服务后立刻更新数据
   }
 
   next() {

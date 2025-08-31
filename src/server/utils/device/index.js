@@ -16,11 +16,42 @@ export default function setupMockDevice() {
     ]
 
     for (const device of deviceList) {
+      device.model.name += '（1s）'
       device.connect()
 
       setInterval(() => {
         device.next()
-      }, 3000)
+      }, 1000)
+    }
+
+    for (let i = 0; i < 100; i++) {
+      const deviceId = (i + 100).toString().padStart(32, '0')
+      const deviceType = i % 4
+      let device
+
+      switch (deviceType) {
+        case 0:
+          device = new Lamp(deviceId)
+          break
+        case 1:
+          device = new Curtain(deviceId)
+          break
+        case 2:
+          device = new Camera(deviceId)
+          break
+        case 3:
+          device = new AirConditioner(deviceId)
+          break
+      }
+
+      device.model.name += '（10s）'
+      device.connect()
+
+      setInterval(() => {
+        device.next()
+      }, 10 * 1000)
+
+      deviceList.push(device)
     }
 
     console.log('mock device loaded', deviceList.length)
