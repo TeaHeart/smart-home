@@ -11,7 +11,9 @@
 - **硬件固件**：STM32、C 语言、PlatformIO
 - **容器部署**：Docker、Docker Compose
 
-## 演示视频
+## 演示
+
+![演示](demo.png)
 
 https://github.com/user-attachments/assets/32a3d622-df54-44d0-a60e-288b8226c56e
 
